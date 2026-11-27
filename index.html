@@ -85,8 +85,8 @@
   <footer>&copy; 2026 Serkan`'ın Kıskançlığı · Şaka amaçlıdır, kızma! 😄</footer>
   <script>
     const nodes = {
-      start_a: {
-        q: "{name}, elektrikler gitti ve döndü: masa üzerindeki baklava tepsisinde bir not var — 'Ben her şeyi gördüm.' Sorguyu başlatır mısın?",
+    start_a: {
+        q: "{name}, elektrikler gitti ve 5 dakika sonra geri geldi: masanın üzerindeki baklava tepsisinde bir not var — 'Ben her şeyi gördüm.' Sorguyu başlatır mısın?",
         hint: "Bir şeyler oldu, kafa karışıklığı var",
         options: [
           { text: "EVET, sorguya başlıyorum.", next: "q1_sinem" },
@@ -94,7 +94,7 @@
         ]
       },
       start_b: {
-        q: "{name}, çayını içerken duydun: elektrikler kesti, 10 saniye sonra geri geldi ama baklavanın yarısı yok. Masa üzerinde bir not: 'Gördüm, bildiim.' Ne yapıyorsun?",
+        q: "{name}, çayını içerken duydun: elektrikler kesti, 10 saniye sonra geri geldi ama baklavanın yarısı yok. Masa üzerinde bir not: 'Gördüm, bildim.' Ne yapıyorsun?",
         hint: "Mysteri başlıyor",
         options: [
           { text: "EVET, araştırmaya başlarım.", next: "q1_sinem" },
@@ -110,11 +110,11 @@
         ]
       },
       q1_sinem: {
-        q: "Önce Sinem`'e soruyorsun: 'Sen mi aldın baklavayı?' Sinem: 'Ben değilim, Eren`di.' Eren'e doğru bakar mısın?",
-        hint: "Sinem, Eren`'e parmak işaret ediyor",
+        q: "Önce Sinem'e soruyorsun: 'Sen mi aldın baklavayı?' Sinem: 'Ben değilim, Eren yaptı.' Eren'e doğru bakar mısın?",
+        hint: "Sinem, Eren'e parmak işaret ediyor",
         options: [
-          { text: "EVET, Eren`'e sorarım.", next: "q2_eren" },
-          { text: "HAYIR, Derya`'ya sorarım.", next: "q2_derya" }
+          { text: "EVET, Eren'e sorarım.", next: "q2_eren" },
+          { text: "HAYIR, Derya'ya sorarım.", next: "q2_derya" }
         ]
       },
       q1_yok_say: {
@@ -126,15 +126,15 @@
         ]
       },
       q2_eren: {
-        q: "Eren:`Ben almadım, Sinem yalan söylüyor!` Sinem:`O dalga geçiyor!` Kimseye inanmıyorsun. Atakan`'e sorar mısın?",
+        q: "Eren:'Ben almadım, Sinem yalan söylüyor!' Sinem:'O dalga geçiyor!' Kimseye inanmıyorsun. Atakan'ı sorar mısın?",
         hint: "Atakan nişanlı, sessiz duruyor",
         options: [
-          { text: "EVET, Atakan`'a sorarım.", next: "q3_atakan" },
-          { text: "HAYIR, Samet`'e sorarım.", next: "q3_samet" }
+          { text: "EVET, Atakan'ı sorarım.", next: "q3_atakan" },
+          { text: "HAYIR, Samet'i sorarım.", next: "q3_samet" }
         ]
       },
       q2_derya: {
-        q: "Derya:`Ben miyim? Ben çok diyetliyim, baklavayı tocar mıyım?` Samet:`Derya`'nın çantasında baklava var demiştim.` Derya'ya karşı çıkıyor musun?",
+        q: "Derya:'Ben miyim? Ben çok diyetliyim, baklavayı dokunur muyum?' Samet:'Derya'nın çantasında baklava var demişim.' Derya'ya karşı çıkıyor musun?",
         hint: "Samet, Derya'yı suçluyor",
         options: [
           { text: "EVET, Derya'ya karşı çıkarım.", next: "q3_derya_carpi" },
@@ -156,7 +156,7 @@
         sub: "Baklava lezzetliydi ama arkadaşların sana güvenmedi."
       },
       q3_atakan: {
-        q: "Atakan:`Ben göremedim ama Sinem-Eren`'in tartışması verya verya geldi.` Dilek:`Atakan sizinle vakit geçirmek istiyor ama nişanımız var!` Atakan'ı sansürler misin?",
+        q: "Atakan:'Ben göremedim ama Sinem-Eren'in tartışması çok şiddetli oldu.' Dilek:'Atakan sizinle vakit geçirmek istiyor ama nişanımız var!' Atakan'ı susturur musun?",
         hint: "Nişanlı çiftte tartışma",
         options: [
           { text: "EVET, Atakan'ı sustururum.", next: "q4_sustur" },
@@ -164,7 +164,7 @@
         ]
       },
       q3_samet: {
-        q: "Samet:`Benimki yoktu ama Derya`'nın çantasında bir tepsi gördüm.` Derya:`Samet, affedilmez!` Samet'e yardım eder misin?",
+        q: "Samet:'Benimki yoktu ama Derya'nın çantasında bir tepsi gördüm.' Derya:'Samet, affedilmez!' Samet'e yardım eder misin?",
         hint: "Samet, Derya'yı işaret ediyor",
         options: [
           { text: "EVET, Samet'e yardım ederim.", next: "q4_samet_yardim" },
@@ -172,7 +172,7 @@
         ]
       },
       q3_derya_carpi: {
-        q: "Derya:`Serkan, ben değilim!` ama çantasında baklava parçası görünüyor. Çantaya bakarsın mı?",
+        q: "Derya:'Serkan, ben değilim!' ama çantasında baklava parçası görünüyor. Çantaya bakarsın mı?",
         hint: "Derya'nın çantası şüpheli",
         options: [
           { text: "EVET, çantaya bakarım.", next: "q4_canta" },
@@ -180,7 +180,7 @@
         ]
       },
       q3_derya_koru: {
-        q: "Derya:`Teşekkürler Serkan.` ama Dilek:`Ben gördüm, Derya'nın çantasında baklava vardı.` Derya'yı bırakır mısın?",
+        q: "Derya:'Teşekkürler Serkan.' ama Dilek:'Ben gördüm, Derya'nın çantasında baklava vardı.' Derya'yı bırakır mısın?",
         hint: "Dilek, Derya'yı işaret ediyor",
         options: [
           { text: "EVET, bırakırım.", next: "q4_birak" },
@@ -188,7 +188,7 @@
         ]
       },
       q4_sustur: {
-        q: "Atakan:`Serkan, sen beni susturuyorsun!` Dilek:`Atakan, sus!` Eren:`Hepsi bir arada, kimse kimseye inanmıyor!` Eren'e israr edersin mi?",
+        q: "Atakan:'Serkan, sen beni susturuyorsun!' Dilek:'Atakan, sus!' Eren:'Hepsi bir arada, kimse kimseye inanmıyor!' Eren'e israr edersin mi?",
         hint: "Hepiniz bir arada, kargaşa",
         options: [
           { text: "EVET, Eren'e israr ederim.", next: "q5_eren_israr" },
@@ -196,7 +196,7 @@
         ]
       },
       q4_dinle: {
-        q: "Atakan:`Ben gerçekten görmedim.` ama o sırada elektrikler tekrar gitti ve döndü: bu sefer baklava tamamen yok. Atakan'la birlikte arama yapar mısın?",
+        q: "Atakan:'Ben gerçekten görmedim.' ama o sırada elektrikler tekrar gitti ve döndü: bu sefer baklava tamamen yok. Atakan'la birlikte arama yapar mısın?",
         hint: "Elektrikler gitti, baklava tamamen gitti",
         options: [
           { text: "EVET, arama yaparım.", next: "q5_arama" },
@@ -204,7 +204,7 @@
         ]
       },
       q4_samet_yardim: {
-        q: "Samet ve sen Derya'nın çantasına doğru gidersin ama Sinem:`Buradan çıkın!` Eren:`Kimse kimseye inanmıyor!` Geri dönüp Sinem'le barışmayı dener misin?",
+        q: "Samet ve sen Derya'nın çantasına doğru gidersin ama Sinem:'Buradan çıkın!' Eren:'Kimse kimseye inanmıyor!' Geri dönüp Sinem'le barışmayı dener misin?",
         hint: "Sinem, hepsini dışarı çıkarır",
         options: [
           { text: "EVET, Sinem'le barışırım.", next: "q5_sinem_baris" },
@@ -219,7 +219,7 @@
         sub: "Baklavayı kim aldığını asla öğrenemedin."
       },
       q4_canta: {
-        q: "Çantada baklava parçası var ama Derya:`Bu benimki değil, sizin koydunuz!` Dilek:`Benimki de yok!` Polisi arar mısın?",
+        q: "Çantada baklava parçası var ama Derya:'Bu benimki değil, sizin koydunuz!' Dilek:'Benimki de yok!' Polisi arar mısın?",
         hint: "Derya'nın çantasında baklava",
         options: [
           { text: "EVET, polisi ararım.", next: "q5_polis" },
@@ -227,7 +227,7 @@
         ]
       },
       q4_canta_yok: {
-        q: "Derya rahatladı ama Dilek:`Sen bunu unutmazsın, Serkan.` Derya'nın çantasına asla bakmadın. Oyunu bitirir misin?",
+        q: "Derya rahatladı ama Dilek:'Sen bunu unutmazsın, Serkan.' Derya'nın çantasına asla bakmadın. Oyunu bitirir misin?",
         hint: "Derya rahatladı, Dilek kızgın",
         options: [
           { text: "EVET, oyun biter.", next: "end_dilek_kizgin" },
@@ -235,7 +235,7 @@
         ]
       },
       q4_birak: {
-        q: "Derya:`Teşekkürler.` ama kısa sonra Derya'nın çantasında bir yerde baklava parçası bulunan Dilek:`Serkan, sen görmedin ama ben gördüm!` Derya'yı sorgular mısın?",
+        q: "Derya:'Teşekkürler.' ama kısa sonra Derya'nın çantasında bir yerde baklava parçası bulunan Dilek:'Serkan, sen görmedin ama ben gördüm!' Derya'yı sorgular mısın?",
         hint: "Dilek, Derya'yı işaret ediyor",
         options: [
           { text: "EVET, Derya'yı sorgularım.", next: "q5_sorgula_derya" },
@@ -243,7 +243,7 @@
         ]
       },
       q4_devam_derya: {
-        q: "Derya:`Serkan, sen bana karşı çıkmıyorsun?` Dilek:`Benimki de yoktu!` Derya'yı doğrudan suçluyor musun?",
+        q: "Derya:'Serkan, sen bana karşı çıkmıyorsun?' Dilek:'Benimki de yoktu!' Derya'yı doğrudan suçluyor musun?",
         hint: "Dilek, Derya'yı doğrudan suçluyor",
         options: [
           { text: "EVET, Derya'yı suçlarım.", next: "q5_suclu_derya" },
@@ -251,7 +251,7 @@
         ]
       },
       q5_eren_israr: {
-        q: "Eren:`Ben almadım!` Sinem:`Sen almadın ama kim aldı?` Atakan:`Ben gormedim ama Derya'nın çantasında bir şey gördüm.` Derya:`Atakan, sen fazla konuşuyorsun!` Kimseye inanırsın?",
+        q: "Eren:'Ben almadım!' Sinem:'Sen almadın ama kim aldı?' Atakan:'Ben görmedim ama Derya'nın çantasında bir şey gördüm.' Derya:'Atakan, sen fazla konuşuyorsun!' Kimseye inanırsın?",
         hint: "Hep birbirini suçluyor",
         options: [
           { text: "EVET, inanıyorum.", next: "end_inaniyor" },
@@ -259,7 +259,7 @@
         ]
       },
       q5_vazgec: {
-        q: "Vazgeçtin ama elektrikler tekrar gitti. Dönüp baktığınızda baklava tamamen yok. Not:`Ben hala buradayım.` Ne dersin?",
+        q: "Vazgeçtin ama elektrikler tekrar gitti. Dönüp baktığınızda baklava tamamen yok. Not:'Ben hala buradayım.' Ne dersin?",
         hint: "Not uyarı veriyor",
         options: [
           { text: "EVET, korkuyorum ama kalırım.", next: "end_korkmus_kalim" },
@@ -267,7 +267,7 @@
         ]
       },
       q5_arama: {
-        q: "Atakan ve sen arama yapıyorsun ama elektrikler tekrar gitti. Döndüğünde baklava tamamen yok ve not:`Ben her şeyi gördüm.` Devam ediyor musun?",
+        q: "Atakan ve sen arama yapıyorsun ama elektrikler tekrar gitti. Döndüğünde baklava tamamen yok ve not:'Ben her şeyi gördüm.' Devam ediyor musun?",
         hint: "Not tekrar ortaya çıktı",
         options: [
           { text: "EVET, devam ediyorum.", next: "end_devam_ediyorum" },
@@ -275,15 +275,15 @@
         ]
       },
       q5_evime: {
-        q: "Evine çekildin ama telefonunda mesaj:`Serkan, sen nereye kaçtın?` Arkadaşların hepsi senarı merak ediyor. Cevap verir misin?",
-        hint: "Grubunda everyone merak ediyor",
+        q: "Evine çekildin ama telefonunda mesaj:'Serkan, sen nereye kaçtın?' Arkadaşların hepsi seni merak ediyor. Cevap verir misin?",
+        hint: "Grubunda herkes merak ediyor",
         options: [
           { text: "EVET, cevap veririm.", next: "end_cevap_veririm" },
           { text: "HAYIR, cevap vermem.", next: "end_cevap_vermem" }
         ]
       },
       q5_sinem_baris: {
-        q: "Sinem:`Serkan, buna karışma!` ama Eren:`Sen buna karışma, Sen!'` İkisi de sana karşı çıkıyor. Devam ediyor musun?",
+        q: "Sinem:'Serkan, buna karışma!' ama Eren:'Sen buna karışma, Sen!' İkisi de sana karşı çıkıyor. Devam ediyor musun?",
         hint: "Sinem ve Eren sana karşı",
         options: [
           { text: "EVET, devam ediyorum.", next: "end_devam2" },
@@ -291,7 +291,7 @@
         ]
       },
       q5_devam: {
-        q: "Derya`'nın çantasında baklava parçası buldun ama Derya:`Bu benimki değil!` Dilek:`Ben gördüm!` Kimseye inanırsın?",
+        q: "Derya'nın çantasında baklava parçası buldun ama Derya:'Bu benimki değil!' Dilek:'Ben gördüm!' Kimseye inanırsın?",
         hint: "Derya veya Dilek?",
         options: [
           { text: "EVET, Derya'yı inanıyorum.", next: "end_inaniyor_derya" },
@@ -299,7 +299,7 @@
         ]
       },
       q5_polis: {
-        q: "Polisi aradın ama polis:`Bu bir şaka mı?` Arkadaşların sana:`Serkan, ne yaptın?` Geri adım atar mısın?",
+        q: "Polisi aradın ama polis:'Bu bir şaka mı?' Arkadaşların sana:'Serkan, ne yaptın?' Geri adım atar mısın?",
         hint: "Polis geldi ama şaka gibi",
         options: [
           { text: "EVET, geri adım atarım.", next: "end_geri_adim" },
@@ -307,7 +307,7 @@
         ]
       },
       q5_polis_yok: {
-        q: "Polisi aramadın ama Dilek:`Ben polisi arıyorum!` Derya:`Sen mi arıyorsun?` Aramayı destekler misin?",
+        q: "Polisi aramadın ama Dilek:'Ben polisi arıyorum!' Derya:'Sen mi arıyorsun?' Aramayı destekler misin?",
         hint: "Dilek polisi arıyor",
         options: [
           { text: "EVET, destekliyorum.", next: "end_destekliyorum" },
@@ -315,7 +315,7 @@
         ]
       },
       q5_devam2: {
-        q: "Devam ediyorsun ama Derya`'nın çantasında baklava parçası var. Dilek:`Serkan, sen görmedin ama ben gördüm!` Ne dersin?",
+        q: "Devam ediyorsun ama Derya'nın çantasında baklava parçası var. Dilek:'Serkan, sen görmedin ama ben gördüm!' Ne dersin?",
         hint: "Dilek, Derya'yı işaret ediyor",
         options: [
           { text: "EVET, Dilek'ı desteklerim.", next: "end_dilek_destek" },
@@ -323,7 +323,7 @@
         ]
       },
       q5_sorgula_derya: {
-        q: "Derya`'yı sorguluyorsun ama o:`Ben değilim!` Sinem:`Ben de değilim!` Eren:`Ben de değilim!` Kimse kabul etmiyor. Devam ediyor musun?",
+        q: "Derya'yı sorguluyorsun ama o:'Ben değilim!' Sinem:'Ben de değilim!' Eren:'Ben de değilim!' Kimse kabul etmiyor. Devam ediyor musun?",
         hint: "Kimse suçu kabul etmiyor",
         options: [
           { text: "EVET, devam ediyorum.", next: "end_devam3" },
@@ -331,7 +331,7 @@
         ]
       },
       q5_sorgulamam: {
-        q: "Derya'yı sorgulamadın ama Dilek:`Serkan, sen bunu unutmazsın!` Ne dersin?",
+        q: "Derya'yı sorgulamadın ama Dilek:'Serkan, sen bunu unutmazsın!' Ne dersin?",
         hint: "Dilek kızgın",
         options: [
           { text: "EVET, unutmayacağım.", next: "end_unutmayacagim" },
@@ -339,7 +339,7 @@
         ]
       },
       q5_suclu_derya: {
-        q: "Derya'yı doğrudan suçladın ama o:`Bu yalan!` Dilek:`Ben gördüm!` Arkadaşların ikiye bölündü. Ne dersin?",
+        q: "Derya'yı doğrudan suçladın ama o:'Bu yalan!' Dilek:'Ben gördüm!' Arkadaşların ikiye bölündü. Ne dersin?",
         hint: "Arkadaş grubu ikiye bölündü",
         options: [
           { text: "EVET, Derya'yı suçlamaya devam ederim.", next: "end_devam_suclu" },
@@ -347,7 +347,7 @@
         ]
       },
       q5_suclu_yok: {
-        q: "Derya'yı suçlamadın ama Dilek:`Serkan, sen de onların birisin!` Ne dersin?",
+        q: "Derya'yı suçlamadın ama Dilek:'Serkan, sen de onların birisin!' Ne dersin?",
         hint: "Dilek, seni de suçluyor",
         options: [
           { text: "EVET, onların biri değilim.", next: "end_degilim" },
@@ -386,14 +386,14 @@
         ending: true,
         emoji: "🕵️",
         title: "Detaycı Arama",
-        msg: "Devam ettin ve sonunda not'u yazanın buldun: Derya`'nın kız kardeşiydi! Kişilik: 'Pes etmeyen çözüm odaklı.'",
+        msg: "Devam ettin ve sonunda not'u yazanın buldun: Derya'nın kız kardeşiydi! Kişilik: 'Pes etmeyen çözüm odaklı.'",
         sub: "Baklava cinayeti çözüldü ama arkadaşların şaşırdı."
       },
       end_eve_gidiyorum: {
         ending: true,
         emoji: "🏠",
         title: "Evine Çeken",
-        msg: "Eve gidip kitap okudun. Sabah reveals: Derya`'nın kız kardeşi baklavayı almış. Kişilik: 'Sakin ama meraklı.'",
+        msg: "Eve gidip kitap okudun. Sabah'a doğru: Derya'nın kız kardeşi baklavayı almış. Kişilik: 'Sakin ama meraklı.'",
         sub: "Arkadaşların seni merakla bekliyordu ama sen suskun kaldın."
       },
       end_cevap_veririm: {
@@ -414,14 +414,14 @@
         ending: true,
         emoji: "🛡️",
         title: "Savaşçı",
-        msg: "Sinem ve Eren`'e karşı çıktın ve sonunda ikinide sana kızdı ama sen dosyayı açtın. Kişilik: 'Cesaretli ama yalnız.'",
+        msg: "Sinem ve Eren'e karşı çıktın ve sonunda ikinize de sana kızdı ama sen dosyayı açtın. Kişilik: 'Cesaretli ama yalnız.'",
         sub: "Baklavayı kim aldığını öğrenemedin ama kendine doğru remained."
       },
       end_birakiyorum: {
         ending: true,
         emoji: "🤝",
         title: "Barışçı",
-        msg: "Bıraktın ve Sinem-Eren`'le barıştın. 'Serkan, sen gerçekten değerli bir dostsun!' dediler. Kişilik: 'Sulh olarak conflicto çözen.'",
+        msg: "Bıraktın ve Sinem-Eren'le barıştın. 'Serkan, sen gerçekten değerli bir dostsun!' dediler. Kişilik: 'Sulh olarak conflicto çözen.'",
         sub: "Baklava geri gelmedi ama arkadaşlık korundu."
       },
       end_inaniyor_derya: {
@@ -429,13 +429,13 @@
         emoji: "🤝",
         title: "Derya'nın Dostu",
         msg: "Derya'yı inandın ve arkadaşların sana:'Serkan, gerçekten iyi bir dostsun!' dediler. Kişilik: 'Güvenip paylaşan.'",
-        sub: "Derya`'nın kız kardeşi baklavayı almış ama dostluk sürdü."
+        sub: "Derya'nın kız kardeşi baklavayı almış ama dostluk sürdü."
       },
       end_inaniyor_dilek: {
         ending: true,
         emoji: "🕵️",
-        title: "Dilek`'in İnsanı",
-        msg: "Dilek'ı inandın ve Derya`'yı suçladın. Arkadaşların ikiye bölündü ama sen Doğru olduğunu hissettin. Kişilik: 'Doğruluğu seven ama tartışmalı.'",
+        title: "Dilek'İnsanı",
+        msg: "Dilek'ı inandın ve Derya'yı suçladın. Arkadaşların ikiye bölündü ama sen Doğru olduğunu hissettin. Kişilik: 'Doğruluğu seven ama tartışmalı.'",
         sub: "Baklavayı kim aldığını öğrenemedin ama vicdanın rahat."
       },
       end_geri_adim: {
@@ -449,7 +449,7 @@
         ending: true,
         emoji: "👮",
         title: "Polis İçin Çalışan",
-        msg: "Polisle devam ettin ve sonunda Derya`'nın kız karadesi olduğunu öğrendin. Kişilik: 'Cesur ve çözüm odaklı.'",
+        msg: "Polisle devam ettin ve sonunda Derya'nın kız karadesi olduğunu öğrendin. Kişilik: 'Cesur ve çözüm odaklı.'",
         sub: "Cinayet çözüldü ama arkadaşların şaşırdı."
       },
       end_destekliyorum: {
@@ -469,8 +469,8 @@
       end_dilek_destek: {
         ending: true,
         emoji: "👍",
-        title: "Dilek`'e Destek Veren",
-        msg: "Dilek'ı destekledin ve Derya`'yı suçladın. Arkadaşların ikiye bölündü. Kişilik: 'Cesur ama tartışmalı.'",
+        title: "Dilek'e Destek Veren",
+        msg: "Dilek'ı destekledin ve Derya'yı suçladın. Arkadaşların ikiye bölündü. Kişilik: 'Cesur ama tartışmalı.'",
         sub: "Baklavayı kim aldığını öğrenemedin ama kararını verdiğin belli."
       },
       end_dilek_yok: {
@@ -484,7 +484,7 @@
         ending: true,
         emoji: "🔍",
         title: "Soruşturmacı",
-        msg: "Devam ettin ve sonunda Derya`'nın kız kardeşi olduğunu öğrendin. Kişilik: 'Pes etmeyen ve çözüm odaklı.'",
+        msg: "Devam ettin ve sonunda Derya'nın kız kardeşi olduğunu öğrendin. Kişilik: 'Pes etmeyen ve çözüm odaklı.'",
         sub: "Cinayet çözüldü ama arkadaşların şaşırdı."
       },
       end_birak4: {
@@ -536,6 +536,8 @@
         msg: "Belki de doğrudur dedin ve arkadaşların seni şaşırdı. Kişilik: 'Kararsız ama düşünen.'",
         sub: "Baklavayı kim aldığını asla öğrenemedin."
       }
+    }
+
     };
     let playerName = 'Oyuncu';
     let currentNodeId = 'start';
