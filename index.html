@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Serkan`'ın Kıskançlığı 🤡</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#ff006e">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --primary: #ff006e; --primary-dark: #d6005c; --accent: #8338ec; --bg: #0a0a0a; --card: #16161e; --text: #fff; --muted: #a0a0a0; --yes: #06d6a0; --no: #ef476f; --border: rgba(255,255,255,0.08); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    header { background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 24px 16px; text-align: center; box-shadow: 0 4px 25px rgba(255, 0, 110, 0.35); }
+    header h1 { font-size: 1.9rem; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; line-height: 1.1; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 6px; font-style: italic; }
+    main { flex: 1; padding: 16px; overflow-y: auto; }
+    .card { background: var(--card); border-radius: 24px; padding: 24px 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; animation: fadeIn 0.5s ease; border: 1px solid var(--border); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .emoji-big { font-size: 4rem; margin-bottom: 14px; display: block; animation: shake 3s infinite; }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-6deg); } 20% { transform: rotate(6deg); } 30% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 50% { transform: rotate(0); } }
+    h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 12px; line-height: 1.3; }
+    p.lead { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 22px; }
+    .btn { width: 100%; padding: 16px; border: none; border-radius: 16px; font-size: 1.15rem; font-weight: 900; color: #fff; cursor: pointer; margin-bottom: 12px; transition: all 0.15s; touch-action: manipulation; font-family: inherit; }
+    .btn:active { transform: scale(0.92); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-yes { background: linear-gradient(135deg, var(--yes), #059a83); box-shadow: 0 4px 15px rgba(6, 214, 160, 0.35); }
+    .btn-no { background: linear-gradient(135deg, var(--no), #c9184a); box-shadow: 0 4px 15px rgba(239, 71, 111, 0.35); }
+    .btn-start { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: 0 4px 15px rgba(255, 0, 110, 0.4); }
+    .options { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .progress-wrap { margin-bottom: 22px; }
+    .progress-text { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; text-align: center; letter-spacing: 1px; text-transform: uppercase; }
+    .progress-bar { height: 8px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; margin: 0 auto; width: 100%; max-width: 180px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.4s ease; border-radius: 4px; }
+    footer { padding: 20px; text-align: center; color: var(--muted); font-size: 0.75rem; }
+    .hidden { display: none !important; }
+    .reaction { font-size: 2.2rem; margin: 14px 0; height: 44px; display: flex; align-items: center; justify-content: center; animation: pop 0.5s ease; }
+    @keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: -8px; margin-bottom: 14px; font-style: italic; }
+    .ending-card { border: 2px solid var(--primary); }
+    .ending-msg { font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; line-height: 1.5; }
+    .ending-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+    .btn-restart { background: linear-gradient(135deg, var(--accent), #5a189a); box-shadow: 0 4px 15px rgba(131, 56, 236, 0.4); }
+    .share-row { display: flex; gap: 10px; margin-top: 16px; }
+    .share-btn { flex: 1; padding: 14px; background: rgba(255,255,255,0.07); color: #fff; border-radius: 14px; font-weight: 900; font-size: 0.9rem; border: 1px solid var(--border); cursor: pointer; }
+    .share-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Serkan`'ın Kıskançlığı 🤡</h1>
+    <p>Arkadaş grubu 드라마 başlıyor. Sen ne yapıyorsun?</p>
+  </header>
+  <main>
+    <section id="screen-intro" class="card">
+      <span class="emoji-big">🎭</span>
+      <h2>Kim oynuyor?</h2>
+      <p class="lead">İsminizi girin ve her seferinde farklı bir hikayeyle karşılaşın.</p>
+      <div style="margin-bottom:16px;">
+        <input type="text" id="playerName" placeholder="İsminiz (ör: Serkan, Ayşe, Mehmet...)" maxlength="20" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:#0f0f16;color:#fff;font-size:1rem;text-align:center;">
+      </div>
+      <button class="btn btn-start" onclick="startStory()">Hikayeye Başla ▶️</button>
+    </section>
+    <section id="screen-story" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-text" id="progress-text">Bölüm 1</div>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <h2 id="question-text">Soru buraya gelecek</h2>
+      <div class="hint" id="question-hint">...</div>
+      <div class="options" id="options-container"></div>
+      <div class="reaction" id="reaction"></div>
+    </section>
+    <section id="screen-ending" class="card ending-card hidden">
+      <span class="emoji-big" id="ending-emoji">🏆</span>
+      <h2 id="ending-title">Sonun Ne Oldu?</h2>
+      <div class="ending-msg" id="ending-message">Sonuç mesajı</div>
+      <div class="ending-sub" id="ending-sub"></div>
+      <button class="btn btn-restart" onclick="resetStory()">Tekrar Başla 🔄</button>
+      <div class="share-row">
+        <button class="share-btn" onclick="shareResult()">Paylaş 📤</button>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 Serkan`'ın Kıskançlığı · Şaka amaçlıdır, kızma! 😄</footer>
+  <script>
+    const nodes = {
+      start_a: {
+        q: "{name}, elektrikler gitti ve döndü: masa üzerindeki baklava tepsisinde bir not var — 'Ben her şeyi gördüm.' Sorguyu başlatır mısın?",
+        hint: "Bir şeyler oldu, kafa karışıklığı var",
+        options: [
+          { text: "EVET, sorguya başlıyorum.", next: "q1_sinem" },
+          { text: "HAYIR, ben ilgilenmem.", next: "q1_yok_say" }
+        ]
+      },
+      start_b: {
+        q: "{name}, çayını içerken duydun: elektrikler kesti, 10 saniye sonra geri geldi ama baklavanın yarısı yok. Masa üzerinde bir not: 'Gördüm, bildiim.' Ne yapıyorsun?",
+        hint: "Mysteri başlıyor",
+        options: [
+          { text: "EVET, araştırmaya başlarım.", next: "q1_sinem" },
+          { text: "HAYIR, önemsemem.", next: "q1_yok_say" }
+        ]
+      },
+      start_c: {
+        q: "{name}, herkes toplanırken bir fırtına kopdu, elektrikler gitti. Işık döndüğünde baklava tepsisinde sadece yarısı kaldı ve bir not var: 'Her şeyi gördüm.' İlk adımı atar mısın?",
+        hint: "Gecenin sırrı başlıyor",
+        options: [
+          { text: "EVET, sorguya başlıyorum.", next: "q1_sinem" },
+          { text: "HAYIR, bırakayım.", next: "q1_yok_say" }
+        ]
+      },
+      q1_sinem: {
+        q: "Önce Sinem`'e soruyorsun: 'Sen mi aldın baklavayı?' Sinem: 'Ben değilim, Eren`di.' Eren'e doğru bakar mısın?",
+        hint: "Sinem, Eren`'e parmak işaret ediyor",
+        options: [
+          { text: "EVET, Eren`'e sorarım.", next: "q2_eren" },
+          { text: "HAYIR, Derya`'ya sorarım.", next: "q2_derya" }
+        ]
+      },
+      q1_yok_say: {
+        q: "Baklavayı yemeye başladın ama Derya: 'Bu baklava kiminki?' Dilek: 'Benimkisiydi!' Durur musun?",
+        hint: "Yemeye devam mı, durma mı?",
+        options: [
+          { text: "EVET, dururum.", next: "q2_dur" },
+          { text: "HAYIR, yemeye devam ederim.", next: "q2_devam" }
+        ]
+      },
+      q2_eren: {
+        q: "Eren:`Ben almadım, Sinem yalan söylüyor!` Sinem:`O dalga geçiyor!` Kimseye inanmıyorsun. Atakan`'e sorar mısın?",
+        hint: "Atakan nişanlı, sessiz duruyor",
+        options: [
+          { text: "EVET, Atakan`'a sorarım.", next: "q3_atakan" },
+          { text: "HAYIR, Samet`'e sorarım.", next: "q3_samet" }
+        ]
+      },
+      q2_derya: {
+        q: "Derya:`Ben miyim? Ben çok diyetliyim, baklavayı tocar mıyım?` Samet:`Derya`'nın çantasında baklava var demiştim.` Derya'ya karşı çıkıyor musun?",
+        hint: "Samet, Derya'yı suçluyor",
+        options: [
+          { text: "EVET, Derya'ya karşı çıkarım.", next: "q3_derya_carpi" },
+          { text: "HAYIR, Derya'yı korurum.", next: "q3_derya_koru" }
+        ]
+      },
+      q2_dur: {
+        ending: true,
+        emoji: "🛑",
+        title: "Dürüst Duran",
+        msg: "Yemeyi bıraktın ve 'kim aldığını bilmiyorum ama ben yemem' dedin. Arkadaşların sana saygı duydu. Senin vicdanın rahat, ama baklava geri gelmedi. Kişilik: 'Prensip sahibi ama acı çeken.'",
+        sub: "Herkes sana teşekkür etti ama baklavayı kim aldığını asla öğrenemedin."
+      },
+      q2_devam: {
+        ending: true,
+        emoji: "🥐",
+        title: "Yarım Baklava Yiyen",
+        msg: "Yemeye devam ettin ve Derya sana 'yemin edebilirim sen aldın' dedi. Eren:'Kimse seninle paylaşmaz artık.' Kişilik: 'Afiyet olsun, sonra duygu ile boğuş.'",
+        sub: "Baklava lezzetliydi ama arkadaşların sana güvenmedi."
+      },
+      q3_atakan: {
+        q: "Atakan:`Ben göremedim ama Sinem-Eren`'in tartışması verya verya geldi.` Dilek:`Atakan sizinle vakit geçirmek istiyor ama nişanımız var!` Atakan'ı sansürler misin?",
+        hint: "Nişanlı çiftte tartışma",
+        options: [
+          { text: "EVET, Atakan'ı sustururum.", next: "q4_sustur" },
+          { text: "HAYIR, Atakan'ın sözüne kulak veririm.", next: "q4_dinle" }
+        ]
+      },
+      q3_samet: {
+        q: "Samet:`Benimki yoktu ama Derya`'nın çantasında bir tepsi gördüm.` Derya:`Samet, affedilmez!` Samet'e yardım eder misin?",
+        hint: "Samet, Derya'yı işaret ediyor",
+        options: [
+          { text: "EVET, Samet'e yardım ederim.", next: "q4_samet_yardim" },
+          { text: "HAYIR, taraftan izlerim.", next: "q4_izle" }
+        ]
+      },
+      q3_derya_carpi: {
+        q: "Derya:`Serkan, ben değilim!` ama çantasında baklava parçası görünüyor. Çantaya bakarsın mı?",
+        hint: "Derya'nın çantası şüpheli",
+        options: [
+          { text: "EVET, çantaya bakarım.", next: "q4_canta" },
+          { text: "HAYIR, çantaya bakmazsam.", next: "q4_canta_yok" }
+        ]
+      },
+      q3_derya_koru: {
+        q: "Derya:`Teşekkürler Serkan.` ama Dilek:`Ben gördüm, Derya'nın çantasında baklava vardı.` Derya'yı bırakır mısın?",
+        hint: "Dilek, Derya'yı işaret ediyor",
+        options: [
+          { text: "EVET, bırakırım.", next: "q4_birak" },
+          { text: "HAYIR, devam ederim.", next: "q4_devam_derya" }
+        ]
+      },
+      q4_sustur: {
+        q: "Atakan:`Serkan, sen beni susturuyorsun!` Dilek:`Atakan, sus!` Eren:`Hepsi bir arada, kimse kimseye inanmıyor!` Eren'e israr edersin mi?",
+        hint: "Hepiniz bir arada, kargaşa",
+        options: [
+          { text: "EVET, Eren'e israr ederim.", next: "q5_eren_israr" },
+          { text: "HAYIR, vazgeçerim.", next: "q5_vazgec" }
+        ]
+      },
+      q4_dinle: {
+        q: "Atakan:`Ben gerçekten görmedim.` ama o sırada elektrikler tekrar gitti ve döndü: bu sefer baklava tamamen yok. Atakan'la birlikte arama yapar mısın?",
+        hint: "Elektrikler gitti, baklava tamamen gitti",
+        options: [
+          { text: "EVET, arama yaparım.", next: "q5_arama" },
+          { text: "HAYIR, evime çekilirim.", next: "q5_evime" }
+        ]
+      },
+      q4_samet_yardim: {
+        q: "Samet ve sen Derya'nın çantasına doğru gidersin ama Sinem:`Buradan çıkın!` Eren:`Kimse kimseye inanmıyor!` Geri dönüp Sinem'le barışmayı dener misin?",
+        hint: "Sinem, hepsini dışarı çıkarır",
+        options: [
+          { text: "EVET, Sinem'le barışırım.", next: "q5_sinem_baris" },
+          { text: "HAYIR, devam ederim.", next: "q5_devam" }
+        ]
+      },
+      q4_izle: {
+        ending: true,
+        emoji: "👀",
+        title: "Tarafsız Gözlemci",
+        msg: "Samet-Derya tartışmasını tarafsız izledin. Kimse sana 'Sen aldın' demedi ama herkes Sen'e şüpheli baktı. Kişilik: 'Görür görmez sessiz kalır.'",
+        sub: "Baklavayı kim aldığını asla öğrenemedin."
+      },
+      q4_canta: {
+        q: "Çantada baklava parçası var ama Derya:`Bu benimki değil, sizin koydunuz!` Dilek:`Benimki de yok!` Polisi arar mısın?",
+        hint: "Derya'nın çantasında baklava",
+        options: [
+          { text: "EVET, polisi ararım.", next: "q5_polis" },
+          { text: "HAYIR, polisi aramam.", next: "q5_polis_yok" }
+        ]
+      },
+      q4_canta_yok: {
+        q: "Derya rahatladı ama Dilek:`Sen bunu unutmazsın, Serkan.` Derya'nın çantasına asla bakmadın. Oyunu bitirir misin?",
+        hint: "Derya rahatladı, Dilek kızgın",
+        options: [
+          { text: "EVET, oyun biter.", next: "end_dilek_kizgin" },
+          { text: "HAYIR, devam ederiz.", next: "q5_devam2" }
+        ]
+      },
+      q4_birak: {
+        q: "Derya:`Teşekkürler.` ama kısa sonra Derya'nın çantasında bir yerde baklava parçası bulunan Dilek:`Serkan, sen görmedin ama ben gördüm!` Derya'yı sorgular mısın?",
+        hint: "Dilek, Derya'yı işaret ediyor",
+        options: [
+          { text: "EVET, Derya'yı sorgularım.", next: "q5_sorgula_derya" },
+          { text: "HAYIR, sorgulamam.", next: "q5_sorgulamam" }
+        ]
+      },
+      q4_devam_derya: {
+        q: "Derya:`Serkan, sen bana karşı çıkmıyorsun?` Dilek:`Benimki de yoktu!` Derya'yı doğrudan suçluyor musun?",
+        hint: "Dilek, Derya'yı doğrudan suçluyor",
+        options: [
+          { text: "EVET, Derya'yı suçlarım.", next: "q5_suclu_derya" },
+          { text: "HAYIR, suçlamam.", next: "q5_suclu_yok" }
+        ]
+      },
+      q5_eren_israr: {
+        q: "Eren:`Ben almadım!` Sinem:`Sen almadın ama kim aldı?` Atakan:`Ben gormedim ama Derya'nın çantasında bir şey gördüm.` Derya:`Atakan, sen fazla konuşuyorsun!` Kimseye inanırsın?",
+        hint: "Hep birbirini suçluyor",
+        options: [
+          { text: "EVET, inanıyorum.", next: "end_inaniyor" },
+          { text: "HAYIR, inanmıyorum.", next: "end_inanmiyorum" }
+        ]
+      },
+      q5_vazgec: {
+        q: "Vazgeçtin ama elektrikler tekrar gitti. Dönüp baktığınızda baklava tamamen yok. Not:`Ben hala buradayım.` Ne dersin?",
+        hint: "Not uyarı veriyor",
+        options: [
+          { text: "EVET, korkuyorum ama kalırım.", next: "end_korkmus_kalim" },
+          { text: "HAYIR, eve kaçarım.", next: "end_kacmis" }
+        ]
+      },
+      q5_arama: {
+        q: "Atakan ve sen arama yapıyorsun ama elektrikler tekrar gitti. Döndüğünde baklava tamamen yok ve not:`Ben her şeyi gördüm.` Devam ediyor musun?",
+        hint: "Not tekrar ortaya çıktı",
+        options: [
+          { text: "EVET, devam ediyorum.", next: "end_devam_ediyorum" },
+          { text: "HAYIR, yeter, eve gidiyorum.", next: "end_eve_gidiyorum" }
+        ]
+      },
+      q5_evime: {
+        q: "Evine çekildin ama telefonunda mesaj:`Serkan, sen nereye kaçtın?` Arkadaşların hepsi senarı merak ediyor. Cevap verir misin?",
+        hint: "Grubunda everyone merak ediyor",
+        options: [
+          { text: "EVET, cevap veririm.", next: "end_cevap_veririm" },
+          { text: "HAYIR, cevap vermem.", next: "end_cevap_vermem" }
+        ]
+      },
+      q5_sinem_baris: {
+        q: "Sinem:`Serkan, buna karışma!` ama Eren:`Sen buna karışma, Sen!'` İkisi de sana karşı çıkıyor. Devam ediyor musun?",
+        hint: "Sinem ve Eren sana karşı",
+        options: [
+          { text: "EVET, devam ediyorum.", next: "end_devam2" },
+          { text: "HAYIR, bırakıyorum.", next: "end_birakiyorum" }
+        ]
+      },
+      q5_devam: {
+        q: "Derya`'nın çantasında baklava parçası buldun ama Derya:`Bu benimki değil!` Dilek:`Ben gördüm!` Kimseye inanırsın?",
+        hint: "Derya veya Dilek?",
+        options: [
+          { text: "EVET, Derya'yı inanıyorum.", next: "end_inaniyor_derya" },
+          { text: "HAYIR, Dilek'ı inanıyorum.", next: "end_inaniyor_dilek" }
+        ]
+      },
+      q5_polis: {
+        q: "Polisi aradın ama polis:`Bu bir şaka mı?` Arkadaşların sana:`Serkan, ne yaptın?` Geri adım atar mısın?",
+        hint: "Polis geldi ama şaka gibi",
+        options: [
+          { text: "EVET, geri adım atarım.", next: "end_geri_adim" },
+          { text: "HAYIR, devam ederim.", next: "end_devam_polis" }
+        ]
+      },
+      q5_polis_yok: {
+        q: "Polisi aramadın ama Dilek:`Ben polisi arıyorum!` Derya:`Sen mi arıyorsun?` Aramayı destekler misin?",
+        hint: "Dilek polisi arıyor",
+        options: [
+          { text: "EVET, destekliyorum.", next: "end_destekliyorum" },
+          { text: "HAYIR, desteklemiyorum.", next: "end_desteklemiyorum" }
+        ]
+      },
+      q5_devam2: {
+        q: "Devam ediyorsun ama Derya`'nın çantasında baklava parçası var. Dilek:`Serkan, sen görmedin ama ben gördüm!` Ne dersin?",
+        hint: "Dilek, Derya'yı işaret ediyor",
+        options: [
+          { text: "EVET, Dilek'ı desteklerim.", next: "end_dilek_destek" },
+          { text: "HAYIR, desteklemiyorum.", next: "end_dilek_yok" }
+        ]
+      },
+      q5_sorgula_derya: {
+        q: "Derya`'yı sorguluyorsun ama o:`Ben değilim!` Sinem:`Ben de değilim!` Eren:`Ben de değilim!` Kimse kabul etmiyor. Devam ediyor musun?",
+        hint: "Kimse suçu kabul etmiyor",
+        options: [
+          { text: "EVET, devam ediyorum.", next: "end_devam3" },
+          { text: "HAYIR, bırakıyorum.", next: "end_birak4" }
+        ]
+      },
+      q5_sorgulamam: {
+        q: "Derya'yı sorgulamadın ama Dilek:`Serkan, sen bunu unutmazsın!` Ne dersin?",
+        hint: "Dilek kızgın",
+        options: [
+          { text: "EVET, unutmayacağım.", next: "end_unutmayacagim" },
+          { text: "HAYIR, unuturum.", next: "end_unuturum" }
+        ]
+      },
+      q5_suclu_derya: {
+        q: "Derya'yı doğrudan suçladın ama o:`Bu yalan!` Dilek:`Ben gördüm!` Arkadaşların ikiye bölündü. Ne dersin?",
+        hint: "Arkadaş grubu ikiye bölündü",
+        options: [
+          { text: "EVET, Derya'yı suçlamaya devam ederim.", next: "end_devam_suclu" },
+          { text: "HAYIR, suçlamayı bırakırım.", next: "end_birak_suclu" }
+        ]
+      },
+      q5_suclu_yok: {
+        q: "Derya'yı suçlamadın ama Dilek:`Serkan, sen de onların birisin!` Ne dersin?",
+        hint: "Dilek, seni de suçluyor",
+        options: [
+          { text: "EVET, onların biri değilim.", next: "end_degilim" },
+          { text: "HAYIR, belki de doğrudur.", next: "end_dogrudur" }
+        ]
+      },
+      end_inaniyor: {
+        ending: true,
+        emoji: "🤷",
+        title: "Naif İnanıcı",
+        msg: "Kimseye inandın ama sonuç olarak herkes sana karşı çıktı. 'Serkan, sen buna karışma!' dediler. Kişilik: 'İnançlı ama kolay kendine zarar verebilen.'",
+        sub: "Herkes sana şüpheleniyor ama sen hala emin değilsin kim hırsız."
+      },
+      end_inanmiyorum: {
+        ending: true,
+        emoji: "😐",
+        title: "Şüphecü",
+        msg: "Kimseye inanmadın ve sessiz kaldın. Arkadaşların sana:'Serkan, sen de şpheli!' dedi. Kişilik: 'Güvenmeyen ama tek başına kalan.'",
+        sub: "Baklavayı kim aldığını asla öğrenemedin."
+      },
+      end_korkmus_kalim: {
+        ending: true,
+        emoji: "😰",
+        title: "Korkmuş ama Sadık",
+        msg: "Korktun ama kaldın. Arkadaşların sana:'Serkan, cesur bir adam!' dedi ama sen içeri çöküyordun. Kişilik: 'Dışarıda cesur, içinde korkkun.'",
+        sub: "Baklava geri gelmedi ama arkadaşların sana saygı duyar."
+      },
+      end_kacmis: {
+        ending: true,
+        emoji: "🏃",
+        title: "Kaçan",
+        msg: "Eve kaçtın ve arkadaşların grubunda:'Serkan nereye?' diye yazdı ama sen cevap vermedin. Kişilik: 'Hayatta kalma instinktin çok güçlü ama arkadaşların sana kızgın.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama arkadaşların seni unutmaz."
+      },
+      end_devam_ediyorum: {
+        ending: true,
+        emoji: "🕵️",
+        title: "Detaycı Arama",
+        msg: "Devam ettin ve sonunda not'u yazanın buldun: Derya`'nın kız kardeşiydi! Kişilik: 'Pes etmeyen çözüm odaklı.'",
+        sub: "Baklava cinayeti çözüldü ama arkadaşların şaşırdı."
+      },
+      end_eve_gidiyorum: {
+        ending: true,
+        emoji: "🏠",
+        title: "Evine Çeken",
+        msg: "Eve gidip kitap okudun. Sabah reveals: Derya`'nın kız kardeşi baklavayı almış. Kişilik: 'Sakin ama meraklı.'",
+        sub: "Arkadaşların seni merakla bekliyordu ama sen suskun kaldın."
+      },
+      end_cevap_veririm: {
+        ending: true,
+        emoji: "💬",
+        title: "Cevap Veren",
+        msg: "Grubunda cevap verdin ve arkadaşların seni sevdi. 'Serkan, sen gerçekten iyi bir insan!' dediler. Kişilik: 'İletişim kurmayı seven ve dostluklara değer veren.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama dostlarınla barıştın."
+      },
+      end_cevap_vermem: {
+        ending: true,
+        emoji: "📵",
+        title: "Sessiz Kalan",
+        msg: "Cevap vermedin ve arkadaşların seni unutmayı öğrenmeye çalıştı. Kişilik: 'İzolasyonu seven ama yalnız kalmış.'",
+        sub: "Baklava cinayeti asla çözülmedi."
+      },
+      end_devam2: {
+        ending: true,
+        emoji: "🛡️",
+        title: "Savaşçı",
+        msg: "Sinem ve Eren`'e karşı çıktın ve sonunda ikinide sana kızdı ama sen dosyayı açtın. Kişilik: 'Cesaretli ama yalnız.'",
+        sub: "Baklavayı kim aldığını öğrenemedin ama kendine doğru remained."
+      },
+      end_birakiyorum: {
+        ending: true,
+        emoji: "🤝",
+        title: "Barışçı",
+        msg: "Bıraktın ve Sinem-Eren`'le barıştın. 'Serkan, sen gerçekten değerli bir dostsun!' dediler. Kişilik: 'Sulh olarak conflicto çözen.'",
+        sub: "Baklava geri gelmedi ama arkadaşlık korundu."
+      },
+      end_inaniyor_derya: {
+        ending: true,
+        emoji: "🤝",
+        title: "Derya'nın Dostu",
+        msg: "Derya'yı inandın ve arkadaşların sana:'Serkan, gerçekten iyi bir dostsun!' dediler. Kişilik: 'Güvenip paylaşan.'",
+        sub: "Derya`'nın kız kardeşi baklavayı almış ama dostluk sürdü."
+      },
+      end_inaniyor_dilek: {
+        ending: true,
+        emoji: "🕵️",
+        title: "Dilek`'in İnsanı",
+        msg: "Dilek'ı inandın ve Derya`'yı suçladın. Arkadaşların ikiye bölündü ama sen Doğru olduğunu hissettin. Kişilik: 'Doğruluğu seven ama tartışmalı.'",
+        sub: "Baklavayı kim aldığını öğrenemedin ama vicdanın rahat."
+      },
+      end_geri_adim: {
+        ending: true,
+        emoji: "⬅️",
+        title: "Geri Adım Atan",
+        msg: "Geri adım attın ve arkadaşların sana:'Serkan, akıllıca hareket ettin!' dediler. Kişilik: 'Sanal ama ölçülü.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama arkadaşlarınla barıştın."
+      },
+      end_devam_polis: {
+        ending: true,
+        emoji: "👮",
+        title: "Polis İçin Çalışan",
+        msg: "Polisle devam ettin ve sonunda Derya`'nın kız karadesi olduğunu öğrendin. Kişilik: 'Cesur ve çözüm odaklı.'",
+        sub: "Cinayet çözüldü ama arkadaşların şaşırdı."
+      },
+      end_destekliyorum: {
+        ending: true,
+        emoji: "🤝",
+        title: "Destekçi",
+        msg: "Dilek'ı destekledin ve arkadaşların sana:'Serkan, gerçekten iyi bir insan!' dediler. Kişilik: 'Güvenilirlik ve dostluk.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama dostlarınla barıştın."
+      },
+      end_desteklemiyorum: {
+        ending: true,
+        emoji: "😐",
+        title: "Tarafsız",
+        msg: "Desteklemedin ve arkadaşların sana:'Serkan, sen de şpheli!' dedi. Kişilik: 'Tarafsız ama yalnız.'",
+        sub: "Baklavayı kim aldığını asla öğrenemedin."
+      },
+      end_dilek_destek: {
+        ending: true,
+        emoji: "👍",
+        title: "Dilek`'e Destek Veren",
+        msg: "Dilek'ı destekledin ve Derya`'yı suçladın. Arkadaşların ikiye bölündü. Kişilik: 'Cesur ama tartışmalı.'",
+        sub: "Baklavayı kim aldığını öğrenemedin ama kararını verdiğin belli."
+      },
+      end_dilek_yok: {
+        ending: true,
+        emoji: "😐",
+        title: "Sessiz Kalan",
+        msg: "Desteklemedin ve Dilek kızgın kaldı. Arkadaşların seni unutmayı denedi. Kişilik: 'Kararsız ve sessiz.'",
+        sub: "Baklavayı kim aldığını asla öğrenemedin."
+      },
+      end_devam3: {
+        ending: true,
+        emoji: "🔍",
+        title: "Soruşturmacı",
+        msg: "Devam ettin ve sonunda Derya`'nın kız kardeşi olduğunu öğrendin. Kişilik: 'Pes etmeyen ve çözüm odaklı.'",
+        sub: "Cinayet çözüldü ama arkadaşların şaşırdı."
+      },
+      end_birak4: {
+        ending: true,
+        emoji: "🤷",
+        title: "Bırakan",
+        msg: "Bıraktın ve arkadaşların seni merakla bekledi. Kişilik: 'Kararsız ama sakin.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama dostlarınla barıştın."
+      },
+      end_unutmayacagim: {
+        ending: true,
+        emoji: "🧠",
+        title: "Hatıran Var",
+        msg: "Unutmayacağını söyledin ve arkadaşların sana:'Serkan, gerçekten iyi bir dostsun!' dediler. Kişilik: 'Sadık ve hatıran güçlü.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama dostlarınla barıştın."
+      },
+      end_unuturum: {
+        ending: true,
+        emoji: "😶",
+        title: "Unutkan",
+        msg: "Unut dedin ve arkadaşların seni unutmayı denedi. Kişilik: 'Sakin ama yalnız.'",
+        sub: "Baklavayı kim aldığını asla öğrenemedin."
+      },
+      end_devam_suclu: {
+        ending: true,
+        emoji: "⚖️",
+        title: "Suçlayan",
+        msg: "Derya'yı suçlamaya devam ettin ve arkadaşların ikiye bölündü. Kişilik: 'Kararlı ama tartışmalı.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama kararın kesindi."
+      },
+      end_birak_suclu: {
+        ending: true,
+        emoji: "🕊️",
+        title: "Sulhsever",
+        msg: "Suçlamayı bıraktın ve arkadaşların sana:'Serkan, gerçekten değerli!' dediler. Kişilik: 'Barışı seven.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama dostluk sürdü."
+      },
+      end_degilim: {
+        ending: true,
+        emoji: "🙅",
+        title: "Değilim",
+        msg: "Onların biri olmadığını söyledin ve arkadaşların sana:'Serkan, gerçekten iyi bir insan!' dediler. Kişilik: 'Dürüst ve samimi.'",
+        sub: "Baklavayı kim aldığını bilmiyorsun ama dostlarınla barıştın."
+      },
+      end_dogrudur: {
+        ending: true,
+        emoji: "🤔",
+        title: "Belirsiz",
+        msg: "Belki de doğrudur dedin ve arkadaşların seni şaşırdı. Kişilik: 'Kararsız ama düşünen.'",
+        sub: "Baklavayı kim aldığını asla öğrenemedin."
+      }
+    };
+    let playerName = 'Oyuncu';
+    let currentNodeId = 'start';
+    let path = [];
+    let answered = false;
+    const startNodes = ['start_a', 'start_b', 'start_c'];
+
+    const screenIntro = document.getElementById('screen-intro');
+    const screenStory = document.getElementById('screen-story');
+    const screenEnding = document.getElementById('screen-ending');
+
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    const questionText = document.getElementById('question-text');
+    const questionHint = document.getElementById('question-hint');
+    const optionsContainer = document.getElementById('options-container');
+    const reaction = document.getElementById('reaction');
+
+    const endingEmoji = document.getElementById('ending-emoji');
+    const endingTitle = document.getElementById('ending-title');
+    const endingMessage = document.getElementById('ending-message');
+    const endingSub = document.getElementById('ending-sub');
+
+    function startStory() {
+      const nameInput = document.getElementById('playerName');
+      playerName = nameInput.value.trim() || 'Oyuncu';
+      currentNodeId = startNodes[Math.floor(Math.random() * startNodes.length)];
+      path = [];
+      answered = false;
+      screenIntro.classList.add('hidden');
+      screenStory.classList.remove('hidden');
+      screenEnding.classList.add('hidden');
+      showNode(currentNodeId);
+    }
+
+    function showNode(nodeId) {
+      const node = nodes[nodeId];
+      if (!node) {
+        resetStory();
+        return;
+      }
+      if (node.ending) {
+        showEnding(node);
+        return;
+      }
+      answered = false;
+      reaction.textContent = '';
+      path.push(nodeId);
+      progressText.textContent = `Bölüm ${path.length}`;
+      progressFill.style.width = `${Math.min((path.length / 20) * 100, 100)}%`;
+      questionText.textContent = node.q.replace(/\{name\}/g, playerName);
+      questionHint.textContent = node.hint.replace(/\{name\}/g, playerName);
+      optionsContainer.innerHTML = '';
+      node.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'btn ' + (opt.text.startsWith('EVET') ? 'btn-yes' : 'btn-no');
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(opt.next);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(nextId) {
+      if (answered) return;
+      answered = true;
+      const allBtns = optionsContainer.querySelectorAll('.btn');
+      allBtns.forEach(b => b.disabled = true);
+      setTimeout(() => {
+        currentNodeId = nextId;
+        showNode(nextId);
+      }, 1200);
+    }
+
+    function showEnding(node) {
+      screenStory.classList.add('hidden');
+      screenEnding.classList.remove('hidden');
+      endingEmoji.textContent = node.emoji;
+      endingTitle.textContent = node.title;
+      endingMessage.textContent = node.msg;
+      endingSub.textContent = node.sub || 'Arkadaşlarına da gönder, onları da test et!';
+    }
+
+    function resetStory() {
+      screenEnding.classList.add('hidden');
+      screenStory.classList.remove('hidden');
+      currentNodeId = 'start';
+      path = [];
+      answered = false;
+      showNode('start');
+    }
+
+    function shareResult() {
+      const text = `Serkan`'ın Kıskançlığı sonucu: ${endingTitle.textContent}\n${endingMessage.textContent}\nSen de dene: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: "Serkan`'ın Kıskançlığı", text, url: window.location.href }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(text).then(() => alert('Sonuç kopyalandı! Arkadaşlarına gönderebilirsin.'));
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
