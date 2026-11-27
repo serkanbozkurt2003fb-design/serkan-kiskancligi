@@ -628,13 +628,23 @@
     }
 
     function shareResult() {
-      const text = `Serkan`'ın Kıskançlığı sonucu: ${endingTitle.textContent}\n${endingMessage.textContent}\nSen de dene: ${window.location.href}`;
-      if (navigator.share) {
-        navigator.share({ title: "Serkan`'ın Kıskançlığı", text, url: window.location.href }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(text).then(() => alert('Sonuç kopyalandı! Arkadaşlarına gönderebilirsin.'));
-      }
-    }
+  const text = "Serkan'ın Kıskançlığı sonucu: " +
+    endingTitle.textContent + "\n" +
+    endingMessage.textContent +
+    "\nSen de dene: " + window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "Serkan'ın Kıskançlığı",
+      text: text,
+      url: window.location.href
+    }).catch(function () {});
+  } else {
+    navigator.clipboard.writeText(text).then(function () {
+      alert("Sonuç kopyalandı! Arkadaşlarına gönderebilirsin.");
+    });
+  }
+}
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
